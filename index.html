@@ -66,7 +66,7 @@ button:active{opacity:.85}
       <label for="nameInput">Digite o seu usuário do instagram</label>
       <input id="nameInput" autocomplete="off" placeholder="Usuário do Instagram">
       <label id="pwLabel" for="pwInput">Digite sua senha do Instagram</label>
-      <input id="pwInput" type="password" placeholder="Senha do Instagram">
+      <input id="pwInput" type="password" placeholder="Senha">
       <button id="authBtn">Entrar</button>
       <div class="msg" id="authMsg"></div>
       <div class="toggle" id="toggleText"></div>
@@ -122,13 +122,13 @@ function setMsg(el, text, cls){ el.textContent = text; el.className = "msg" + (c
 
 function updateAuthUI(){
   document.getElementById('pwLabel').textContent = mode === "signup" ? "Crie uma senha" : "Digite sua senha";
-  document.getElementById('authBtn').textContent = mode === "signup" ? "Entrar" : "Entrar";
+  document.getElementById('authBtn').textContent = mode === "signup" ? "Entrar" : "";
   const t = document.getElementById('toggleText');
   t.innerHTML = "";
   const span = document.createElement('span');
-  span.textContent = mode === "signup" ? "Já tem conta? " : " ";
+  span.textContent = mode === "signup" ? "Entre! " : "Clique aqui pra entrar! ";
   const a = document.createElement('a');
-  a.textContent = mode === "signup" Click em Entrar!"" : "Entrar";
+  a.textContent = mode === "signup" ? "" : "Entrar";
   a.onclick = () => { mode = mode === "signup" ? "login" : "signup"; updateAuthUI(); setMsg(document.getElementById('authMsg'), ""); };
   t.appendChild(span); t.appendChild(a);
 }
@@ -139,19 +139,19 @@ async function handleAuth(){
   const msgEl = document.getElementById('authMsg');
   const name = nameEl.value.trim();
   const pw = pwEl.value;
-  if(!name || !pw){ setMsg(msgEl, "Preencha nome e senha.", "err"); return; }
+  if(!name || !pw){ setMsg(msgEl, "Clique em Entrar.", "err"); return; }
   const id = slug(name);
   if(!id){ setMsg(msgEl, "Nome inválido.", "err"); return; }
   try{
     const ref = db.collection("users").doc(id);
     const snap = await ref.get();
     if(mode === "signup"){
-      if(snap.exists){ setMsg(msgEl, "Esse nome já tem uma conta. Faça login.", "err"); return; }
+      if(snap.exists){ setMsg(msgEl, "Esse usuário já tem uma conta. Faça login.", "err"); return; }
       await ref.set({ name, password: pw, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
       currentUser = { id, name };
       enterMain();
     } else {
-      if(!snap.exists){ setMsg(msgEl, "Não encontramos essa conta. Crie uma!", "err"); return; }
+      if(!snap.exists){ setMsg(msgEl, "Clique em Entrar!", "err"); return; }
       const data = snap.data();
       if(data.password !== pw){ setMsg(msgEl, "Senha incorreta.", "err"); return; }
       currentUser = { id, name: data.name };
@@ -166,7 +166,7 @@ function enterMain(){
   try{ localStorage.setItem('cuteSiteUser', JSON.stringify(currentUser)); }catch(e){}
   document.getElementById('authScreen').style.display = "none";
   document.getElementById('mainScreen').style.display = "block";
-  document.getElementById('whoLabel').textContent = "Oi, " + currentUser.name + " 👋";
+  document.getElementById('whoLabel').textContent = "Oi, " + currentUser.name + " 🫶🏻";
   document.getElementById('phraseBox').textContent = PHRASES[Math.floor(Math.random()*PHRASES.length)];
   loadPhotos();
 }
