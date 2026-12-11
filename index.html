@@ -1,239 +1,991 @@
+
+
 <!DOCTYPE html>
+
 <html lang="pt-BR">
+
 <head>
+
 <meta charset="UTF-8">
-<title>Pra Você 💕</title>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Para Você 💜</title>
+
 <style>
-:root{
-  --bg:#fff0f6; --card:#ffffff; --text:#4a2e3a; --sub:#8a6275;
-  --accent:#ff6b9d; --accent2:#b06ab3; --border:#ffd6e8;
+
+:root {
+
+  --bg: #100d20;
+
+  --card: #201936;
+
+  --purple: #9565ec;
+
+  --lilac: #c5a5ff;
+
+  --blue: #65aaff;
+
+  --text: #f8f3ff;
+
+  --sub: #aaa0c5;
+
+  --border: #483664;
+
 }
-*{box-sizing:border-box}
-body{
-  margin:0; min-height:100vh; background:var(--bg); color:var(--text);
-  font-family:'Segoe UI',system-ui,sans-serif; display:flex; justify-content:center;
+
+* {
+
+  box-sizing: border-box;
+
 }
-.wrap{width:100%; max-width:480px; padding:28px 18px 60px;}
-h1{font-size:1.5rem; text-align:center; margin:10px 0 4px;}
-.sub{text-align:center; color:var(--sub); margin:0 0 24px; font-size:.95rem;}
-.card{
-  background:var(--card); border:1px solid var(--border); border-radius:20px;
-  padding:22px; margin-bottom:18px; box-shadow:0 4px 16px rgba(176,106,179,.08);
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  background:
+
+    radial-gradient(circle at 0% 0%, #38215f, transparent 45%),
+
+    radial-gradient(circle at 100% 100%, #142e57, transparent 45%),
+
+    var(--bg);
+
+  color: var(--text);
+
+  font-family: 'Segoe UI', sans-serif;
+
 }
-label{display:block; font-size:.85rem; color:var(--sub); margin:10px 0 4px;}
-input{
-  width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border);
-  background:transparent; color:var(--text); font-size:1rem;
+
+.container {
+
+  width: 100%;
+
+  max-width: 480px;
+
+  margin: auto;
+
+  padding: 30px 20px 50px;
+
 }
-input:focus{outline:2px solid var(--accent)}
-button{
-  width:100%; margin-top:18px; padding:13px; border:none; border-radius:14px;
-  background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff;
-  font-size:1rem; font-weight:600; cursor:pointer;
+
+/* LOGIN */
+
+#authScreen {
+
+  padding-top: 65px;
+
 }
-button:active{opacity:.85}
-.msg{text-align:center; font-size:.85rem; min-height:1.2em; margin-top:8px;}
-.msg.err{color:#ff4d6d}
-.msg.ok{color:#2e8b57}
-.toggle{text-align:center; margin-top:14px; font-size:.85rem; color:var(--sub);}
-.toggle a{color:var(--accent); cursor:pointer; text-decoration:underline;}
-#mainScreen{display:none;}
-.phrase{
-  text-align:center; font-size:1.15rem; font-style:italic; color:var(--accent2);
-  padding:20px 10px; margin-bottom:10px;
+
+.logo {
+
+  width: 76px;
+
+  height: 76px;
+
+  border-radius: 25px;
+
+  margin: auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 40px;
+
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+
+  box-shadow: 0 0 35px #9565ec55;
+
 }
-.gallery{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
-.photo{position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--border); background:var(--card);}
-.photo img{width:100%; height:140px; object-fit:cover; display:block;}
-.photo .cap{font-size:.75rem; color:var(--sub); padding:6px 8px;}
-.addBtn{
-  border:2px dashed var(--border); border-radius:16px; display:flex; align-items:center;
-  justify-content:center; height:140px; color:var(--sub); cursor:pointer; font-size:.85rem; text-align:center;
+
+h1 {
+
+  text-align: center;
+
+  margin: 22px 0 5px;
+
+  font-size: 27px;
+
 }
-.topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
-.topbar .who{font-size:.9rem; color:var(--sub);}
-.logout{font-size:.8rem; color:var(--sub); text-decoration:underline; cursor:pointer; background:none; border:none; width:auto; margin:0; padding:0; font-weight:400;}
+
+.subtitle {
+
+  text-align: center;
+
+  color: var(--sub);
+
+  margin-bottom: 30px;
+
+}
+
+.card {
+
+  background: #ffffff09;
+
+  border: 1px solid #ffffff19;
+
+  border-radius: 22px;
+
+  padding: 25px;
+
+  backdrop-filter: blur(15px);
+
+}
+
+label {
+
+  display: block;
+
+  color: var(--sub);
+
+  font-size: 13px;
+
+  margin: 14px 0 7px;
+
+}
+
+input {
+
+  width: 100%;
+
+  padding: 14px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 12px;
+
+  background: #171329;
+
+  color: white;
+
+  font-size: 15px;
+
+}
+
+input:focus {
+
+  outline: 2px solid var(--purple);
+
+}
+
+button {
+
+  border: none;
+
+  border-radius: 13px;
+
+  padding: 14px;
+
+  background: linear-gradient(110deg, var(--purple), var(--blue));
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+}
+
+button:disabled {
+
+  opacity: .6;
+
+}
+
+#authBtn {
+
+  width: 100%;
+
+  margin-top: 22px;
+
+}
+
+#authMsg {
+
+  color: #ff8fae;
+
+  text-align: center;
+
+  font-size: 13px;
+
+  min-height: 18px;
+
+}
+
+.toggle {
+
+  text-align: center;
+
+  color: var(--sub);
+
+  font-size: 13px;
+
+  margin-top: 15px;
+
+}
+
+.toggle a {
+
+  color: var(--lilac);
+
+  cursor: pointer;
+
+  text-decoration: underline;
+
+}
+
+/* GALERIA */
+
+#mainScreen {
+
+  display: none;
+
+}
+
+.topbar {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 35px;
+
+}
+
+.who {
+
+  color: var(--sub);
+
+  font-size: 14px;
+
+}
+
+.logout {
+
+  background: #ffffff12;
+
+  padding: 9px 17px;
+
+  font-size: 12px;
+
+}
+
+.welcome {
+
+  margin-bottom: 28px;
+
+}
+
+.small {
+
+  color: var(--lilac);
+
+  font-size: 11px;
+
+  letter-spacing: 1.5px;
+
+}
+
+h2 {
+
+  font-size: 27px;
+
+  margin: 10px 0;
+
+}
+
+.phrase {
+
+  color: var(--sub);
+
+  font-size: 15px;
+
+  line-height: 1.7;
+
+  margin-top: 12px;
+
+}
+
+.gallery {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 14px;
+
+}
+
+.photo {
+
+  background: var(--card);
+
+  border: 1px solid #ffffff18;
+
+  border-radius: 17px;
+
+  overflow: hidden;
+
+  animation: appear .5s ease;
+
+}
+
+.photo img {
+
+  width: 100%;
+
+  height: 165px;
+
+  object-fit: cover;
+
+  display: block;
+
+}
+
+.cap {
+
+  padding: 11px;
+
+  font-size: 12px;
+
+  color: var(--sub);
+
+  line-height: 1.5;
+
+}
+
+.empty {
+
+  grid-column: 1 / -1;
+
+  color: var(--sub);
+
+  text-align: center;
+
+  padding: 30px 10px;
+
+}
+
+footer {
+
+  text-align: center;
+
+  color: var(--sub);
+
+  font-size: 12px;
+
+  margin-top: 35px;
+
+}
+
+@keyframes appear {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(12px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
 </style>
+
 </head>
+
 <body>
-<div class="wrap">
 
-  <div id="authScreen">
-    <h1>Para você 💕</h1>
-    <p class="sub">Um cantinho só seu</p>
-    <div class="card">
-      <label for="nameInput">Digite seu nome</label>
-      <input id="nameInput" autocomplete="off" placeholder="Seu nome">
-      <label id="pwLabel" for="pwInput">Crie uma senha</label>
-      <input id="pwInput" type="password" placeholder="Senha">
-      <button id="authBtn">Entrar</button>
-      <div class="msg" id="authMsg"></div>
-      <div class="toggle" id="toggleText"></div>
-    </div>
+<main class="container">
+
+<!-- LOGIN -->
+
+<section id="authScreen">
+
+  <div class="logo">♡</div>
+
+  <h1>Para você</h1>
+
+  <p class="subtitle">Um cantinho especial 💜</p>
+
+  <div class="card">
+
+    <label for="nameInput">Seu nome</label>
+
+    <input id="nameInput" placeholder="Digite seu nome"
+
+           autocomplete="username">
+
+    <label for="pwInput">Sua senha</label>
+
+    <input id="pwInput" type="password"
+
+           placeholder="Digite sua senha"
+
+           autocomplete="current-password">
+
+    <button id="authBtn">Entrar</button>
+
+    <p id="authMsg"></p>
+
+    <div class="toggle" id="toggleText"></div>
+
   </div>
 
-  <div id="mainScreen">
-    <div class="topbar">
-      <span class="who" id="whoLabel"></span>
-      <button class="logout" id="logoutBtn">sair</button>
-    </div>
+</section>
+
+<!-- PÁGINA DA PESSOA -->
+
+<section id="mainScreen">
+
+  <div class="topbar">
+
+    <span class="who" id="whoLabel"></span>
+
+    <button class="logout" id="logoutBtn">Sair</button>
+
+  </div>
+
+  <div class="welcome">
+
+    <span class="small">UM ESPAÇO FEITO COM CARINHO</span>
+
+    <h2>Suas memórias 💜</h2>
+
     <div class="phrase" id="phraseBox"></div>
-    <div class="gallery" id="gallery">
-      <div class="addBtn" id="addPhotoBtn">+ adicionar foto</div>
-    </div>
-    <input type="file" id="fileInput" accept="image/*" style="display:none">
-    <div class="msg" id="mainMsg"></div>
+
   </div>
 
-</div>
+  <div class="gallery" id="gallery"></div>
 
-<!-- Firebase (versão fixa, compat SDK) -->
+  <footer>
+
+    Feito especialmente para você ✨
+
+  </footer>
+
+</section>
+
+</main>
+
+<!-- FIREBASE -->
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCiTPsuspO3fLaYx2YU-0K3nkwIS8vDDGI",
-  authDomain: "iloveshe-fb1de.firebaseapp.com",
-  projectId: "iloveshe-fb1de",
-  storageBucket: "iloveshe-fb1de.firebasestorage.app",
-  messagingSenderId: "742602171768",
-  appId: "1:742602171768:web:86d9d7ec2ea094417fd48d"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-const storage = firebase.storage();
 
-const PHRASES = [
-  "Você é o motivo do meu sorriso bobo. 💗",
-  "Pequenos momentos com você viram os melhores. ✨",
-  "Cada foto aqui guarda um pedaço de carinho. 🌷",
-  "Você ilumina até os dias cinzentos. 🌤️",
-  "Feito com carinho, só pra você. 💌"
-];
+/* ==================================
+
+   1. CONFIGURAÇÃO FIREBASE
+
+================================== */
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyCiTPsuspO3fLaYx2YU-0K3nkwIS8vDDGI",
+
+  authDomain: "iloveshe-fb1de.firebaseapp.com",
+
+  projectId: "iloveshe-fb1de",
+
+  storageBucket: "iloveshe-fb1de.firebasestorage.app",
+
+  messagingSenderId: "742602171768",
+
+  appId: "1:742602171768:web:86d9d7ec2ea094417fd48d"
+
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+const db = firebase.firestore();
+
+/* ==================================
+
+   2. FOTOS E FRASES
+
+   EDITE ESTA PARTE!
+
+================================== */
+
+const GALERIAS = {
+
+  ana: {
+
+    frase: "Você é uma das partes mais bonitas dos meus dias. 💜",
+
+    fotos: [
+
+      {
+
+        imagem: "fotos/ana/foto1.jpg",
+
+        legenda: "Um momento especial ✨"
+
+      },
+
+      {
+
+        imagem: "fotos/ana/foto2.jpg",
+
+        legenda: "Uma lembrança que merece ser guardada. 💗"
+
+      },
+
+      {
+
+        imagem: "fotos/ana/foto3.jpg",
+
+        legenda: "Que nunca faltem motivos para sorrir. 🌷"
+
+      }
+
+    ]
+
+  },
+
+  maria: {
+
+    frase: "Algumas pessoas tornam tudo mais bonito. 💙",
+
+    fotos: [
+
+      {
+
+        imagem: "fotos/maria/foto1.jpg",
+
+        legenda: "Uma memória especial 💜"
+
+      },
+
+      {
+
+        imagem: "fotos/maria/foto2.jpg",
+
+        legenda: "Feito com carinho. ✨"
+
+      }
+
+    ]
+
+  }
+
+};
+
+/* ==================================
+
+   3. ELEMENTOS E VARIÁVEIS
+
+================================== */
+
+const authScreen = document.getElementById("authScreen");
+
+const mainScreen = document.getElementById("mainScreen");
+
+const nameInput = document.getElementById("nameInput");
+
+const pwInput = document.getElementById("pwInput");
+
+const authBtn = document.getElementById("authBtn");
+
+const authMsg = document.getElementById("authMsg");
 
 let mode = "login";
-let currentUser = null;
 
-function slug(s){ return s.trim().toLowerCase().replace(/\s+/g,"_").replace(/[^a-z0-9_]/g,""); }
-function setMsg(el, text, cls){ el.textContent = text; el.className = "msg" + (cls ? " " + cls : ""); }
+let creatingAccount = false;
 
-function updateAuthUI(){
-  document.getElementById('pwLabel').textContent = mode === "signup" ? "Crie uma senha" : "Digite sua senha";
-  document.getElementById('authBtn').textContent = mode === "signup" ? "Criar conta" : "Entrar";
-  const t = document.getElementById('toggleText');
-  t.innerHTML = "";
-  const span = document.createElement('span');
-  span.textContent = mode === "signup" ? "Já tem conta? " : "Ainda não tem conta? ";
-  const a = document.createElement('a');
-  a.textContent = mode === "signup" ? "Entrar" : "Criar conta";
-  a.onclick = () => { mode = mode === "signup" ? "login" : "signup"; updateAuthUI(); setMsg(document.getElementById('authMsg'), ""); };
-  t.appendChild(span); t.appendChild(a);
+let lastShownUid = null;
+
+/* ==================================
+
+   4. IDENTIFICAÇÃO
+
+================================== */
+
+function slug(text) {
+
+  return text.trim()
+
+    .normalize("NFD")
+
+    .replace(/[\u0300-\u036f]/g, "")
+
+    .toLowerCase()
+
+    .replace(/\s+/g, "_")
+
+    .replace(/[^a-z0-9_]/g, "");
+
 }
 
-async function handleAuth(){
-  const nameEl = document.getElementById('nameInput');
-  const pwEl = document.getElementById('pwInput');
-  const msgEl = document.getElementById('authMsg');
-  const name = nameEl.value.trim();
-  const pw = pwEl.value;
-  if(!name || !pw){ setMsg(msgEl, "Preencha nome e senha.", "err"); return; }
+// O Firebase Authentication exige um e-mail.
+
+// Aqui geramos um identificador interno a partir do nome.
+
+function makeEmail(name) {
+
   const id = slug(name);
-  if(!id){ setMsg(msgEl, "Nome inválido.", "err"); return; }
-  try{
-    const ref = db.collection("users").doc(id);
-    const snap = await ref.get();
-    if(mode === "signup"){
-      if(snap.exists){ setMsg(msgEl, "Esse nome já tem uma conta. Faça login.", "err"); return; }
-      await ref.set({ name, password: pw, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-      currentUser = { id, name };
-      enterMain();
+
+  return id + "@contas.pra-voce.com";
+
+}
+
+/* ==================================
+
+   5. ALTERNAR LOGIN/CADASTRO
+
+================================== */
+
+function updateAuthUI() {
+
+  authBtn.textContent =
+
+    mode === "login" ? "Entrar" : "Criar conta";
+
+  const toggle = document.getElementById("toggleText");
+
+  toggle.innerHTML = "";
+
+  const text = document.createElement("span");
+
+  text.textContent =
+
+    mode === "login"
+
+      ? "Ainda não tem conta? "
+
+      : "Já tem conta? ";
+
+  const link = document.createElement("a");
+
+  link.textContent =
+
+    mode === "login" ? "Criar conta" : "Entrar";
+
+  link.onclick = () => {
+
+    mode = mode === "login" ? "signup" : "login";
+
+    authMsg.textContent = "";
+
+    updateAuthUI();
+
+  };
+
+  toggle.append(text, link);
+
+}
+
+/* ==================================
+
+   6. CADASTRO E LOGIN
+
+================================== */
+
+async function handleAuth() {
+
+  const name = nameInput.value.trim();
+
+  const password = pwInput.value;
+
+  if (!name || !password) {
+
+    authMsg.textContent = "Preencha nome e senha.";
+
+    return;
+
+  }
+
+  if (slug(name).length < 3 || password.length < 6) {
+
+    authMsg.textContent =
+
+      "Use um nome com pelo menos 3 caracteres e senha com 6 ou mais.";
+
+    return;
+
+  }
+
+  const email = makeEmail(name);
+
+  authBtn.disabled = true;
+
+  authMsg.textContent = "Aguarde...";
+
+  try {
+
+    if (mode === "signup") {
+
+      creatingAccount = true;
+
+      const credential =
+
+        await auth.createUserWithEmailAndPassword(email, password);
+
+      await db.collection("profiles")
+
+        .doc(credential.user.uid)
+
+        .set({
+
+          name: name,
+
+          galleryKey: slug(name),
+
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+
+        });
+
+      creatingAccount = false;
+
+      await showUser(credential.user);
+
     } else {
-      if(!snap.exists){ setMsg(msgEl, "Não encontramos essa conta. Crie uma!", "err"); return; }
-      const data = snap.data();
-      if(data.password !== pw){ setMsg(msgEl, "Senha incorreta.", "err"); return; }
-      currentUser = { id, name: data.name };
-      enterMain();
+
+      await auth.signInWithEmailAndPassword(email, password);
+
     }
-  }catch(e){
-    setMsg(msgEl, "Algo deu errado. Tente novamente.", "err");
+
+  } catch (error) {
+
+    creatingAccount = false;
+
+    console.error(error);
+
+    const errors = {
+
+      "auth/email-already-in-use":
+
+        "Esse nome já possui uma conta.",
+
+      "auth/invalid-credential":
+
+        "Nome ou senha incorretos.",
+
+      "auth/invalid-email":
+
+        "Nome inválido.",
+
+      "auth/weak-password":
+
+        "A senha precisa ter pelo menos 6 caracteres.",
+
+      "auth/network-request-failed":
+
+        "Verifique sua conexão com a internet."
+
+    };
+
+    authMsg.textContent =
+
+      errors[error.code] || "Não foi possível acessar. Tente novamente.";
+
+  } finally {
+
+    authBtn.disabled = false;
+
   }
+
 }
 
-function enterMain(){
-  try{ localStorage.setItem('cuteSiteUser', JSON.stringify(currentUser)); }catch(e){}
-  document.getElementById('authScreen').style.display = "none";
-  document.getElementById('mainScreen').style.display = "block";
-  document.getElementById('whoLabel').textContent = "Oi, " + currentUser.name + " 👋";
-  document.getElementById('phraseBox').textContent = PHRASES[Math.floor(Math.random()*PHRASES.length)];
-  loadPhotos();
-}
+/* ==================================
 
-function doLogout(){
-  currentUser = null;
-  try{ localStorage.removeItem('cuteSiteUser'); }catch(e){}
-  document.getElementById('mainScreen').style.display = "none";
-  document.getElementById('authScreen').style.display = "block";
-  document.getElementById('pwInput').value = "";
-}
+   7. ABRIR A GALERIA
 
-async function loadPhotos(){
-  const gallery = document.getElementById('gallery');
-  [...gallery.querySelectorAll('.photo')].forEach(n => n.remove());
-  const addBtn = document.getElementById('addPhotoBtn');
-  try{
-    const q = await db.collection("photos").orderBy("createdAt","desc").limit(50).get();
-    q.forEach(d => {
-      const p = d.data();
-      const div = document.createElement('div');
-      div.className = "photo";
-      const img = document.createElement('img');
-      img.src = p.url || "";
-      img.alt = "";
-      const cap = document.createElement('div');
+================================== */
+
+async function showUser(user) {
+
+  try {
+
+    const snap = await db.collection("profiles")
+
+      .doc(user.uid)
+
+      .get();
+
+    if (!snap.exists) {
+
+      authMsg.textContent = "Perfil não encontrado.";
+
+      await auth.signOut();
+
+      return;
+
+    }
+
+    const profile = snap.data();
+
+    const galeria = GALERIAS[profile.galleryKey];
+
+    if (!galeria) {
+
+      authMsg.textContent = "Galeria ainda não cadastrada.";
+
+      await auth.signOut();
+
+      return;
+
+    }
+
+    lastShownUid = user.uid;
+
+    authScreen.style.display = "none";
+
+    mainScreen.style.display = "block";
+
+    document.getElementById("whoLabel").textContent =
+
+      "Oi, " + profile.name + " 🫶🏻💜";
+
+    document.getElementById("phraseBox").textContent =
+
+      galeria.frase;
+
+    const gallery = document.getElementById("gallery");
+
+    gallery.innerHTML = "";
+
+    if (!galeria.fotos.length) {
+
+      gallery.innerHTML =
+
+        '<div class="empty">Suas lembranças aparecerão aqui. 💜</div>';
+
+      return;
+
+    }
+
+    galeria.fotos.forEach(foto => {
+
+      const card = document.createElement("div");
+
+      card.className = "photo";
+
+      const img = document.createElement("img");
+
+      img.src = foto.imagem;
+
+      img.alt = foto.legenda;
+
+      const cap = document.createElement("div");
+
       cap.className = "cap";
-      cap.textContent = p.caption || "";
-      div.appendChild(img); div.appendChild(cap);
-      gallery.insertBefore(div, addBtn);
+
+      cap.textContent = foto.legenda;
+
+      card.append(img, cap);
+
+      gallery.appendChild(card);
+
     });
-  }catch(e){}
-}
 
-async function handleAddPhoto(file){
-  const msgEl = document.getElementById('mainMsg');
-  setMsg(msgEl, "Enviando foto...", "");
-  try{
-    const path = "photos/" + Date.now() + "_" + file.name;
-    const ref = storage.ref().child(path);
-    await ref.put(file);
-    const url = await ref.getDownloadURL();
-    await db.collection("photos").add({ url, caption: "", createdAt: firebase.firestore.FieldValue.serverTimestamp(), by: currentUser ? currentUser.name : "" });
-    setMsg(msgEl, "Foto adicionada! 💗", "ok");
-    loadPhotos();
-  }catch(e){
-    setMsg(msgEl, "Não deu pra enviar a foto agora.", "err");
+  } catch (error) {
+
+    console.error(error);
+
+    authMsg.textContent = "Erro ao carregar o perfil.";
+
   }
+
 }
 
-document.getElementById('authBtn').addEventListener('click', handleAuth);
-document.getElementById('logoutBtn').addEventListener('click', doLogout);
-document.getElementById('addPhotoBtn').addEventListener('click', () => document.getElementById('fileInput').click());
-document.getElementById('fileInput').addEventListener('change', (e) => {
-  if(e.target.files && e.target.files[0]) handleAddPhoto(e.target.files[0]);
+/* ==================================
+
+   8. MANTER LOGIN
+
+================================== */
+
+auth.onAuthStateChanged(async user => {
+
+  if (creatingAccount) return;
+
+  if (user) {
+
+    if (lastShownUid === user.uid) return;
+
+    await showUser(user);
+
+  } else {
+
+    lastShownUid = null;
+
+    mainScreen.style.display = "none";
+
+    authScreen.style.display = "block";
+
+  }
+
 });
+
+/* ==================================
+
+   9. SAIR
+
+================================== */
+
+async function logout() {
+
+  await auth.signOut();
+
+  nameInput.value = "";
+
+  pwInput.value = "";
+
+  authMsg.textContent = "";
+
+}
+
+/* ==================================
+
+   10. EVENTOS
+
+================================== */
+
+authBtn.addEventListener("click", handleAuth);
+
+document.getElementById("logoutBtn")
+
+  .addEventListener("click", logout);
+
+pwInput.addEventListener("keydown", event => {
+
+  if (event.key === "Enter") {
+
+    handleAuth();
+
+  }
+
+});
+
 updateAuthUI();
 
-(async () => {
-  try{
-    const saved = JSON.parse(localStorage.getItem('cuteSiteUser') || "null");
-    if(saved && saved.id){
-      const snap = await db.collection("users").doc(saved.id).get();
-      if(snap.exists){ currentUser = { id: saved.id, name: snap.data().name }; enterMain(); }
-    }
-  }catch(e){}
-})();
 </script>
+
 </body>
+
 </html>
